@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Cobertura de tests
+coverage/
+
+# Archivos de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos del editor
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.bak
