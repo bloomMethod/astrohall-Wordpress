@@ -2,7 +2,7 @@
 
 **AstroHall**
 
-🌐 [Voir le site web](https://bloommethod.github.io/astrohall-Wordpress/)
+🌐 [Voir le site web](https://astrohall.xyz/)
 
 ## 📌 Description
 
