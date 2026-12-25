@@ -1,27 +1,72 @@
-# Dependencias
+# ========================================
+# DEPENDENCIAS
+# ========================================
 node_modules/
 
-# Cobertura de tests
+# ========================================
+# COBERTURA DE TESTS
+# ========================================
 coverage/
 
-# Archivos de entorno
+# ========================================
+# ARCHIVOS DE ENTORNO
+# ========================================
 .env
 .env.*
 !.env.example
 
-# Logs
+# ========================================
+# LOGS Y DEPURACIÓN
+# ========================================
 *.log
 npm-debug.log*
 
-# Archivos del sistema
+# ========================================
+# COPIAS DE SEGURIDAD
+# ========================================
+duplicator-backups/
+*.zip
+*.sql
+
+# ========================================
+# CONTENIDO DINÁMICO DE WORDPRESS
+# ========================================
+uploads/
+upgrade/
+
+# ========================================
+# PLUGINS DE TERCEROS
+# ========================================
+plugins/*
+!plugins/astrohall-dictionary/
+
+# ========================================
+# ARCHIVOS DEL SISTEMA
+# ========================================
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Archivos del editor
+# ========================================
+# EDITORES
+# ========================================
 .vscode/
 .idea/
 
-# Archivos temporales
+# ========================================
+# ARCHIVOS TEMPORALES
+# ========================================
 *.tmp
 *.bak
+
+# Herramientas locales de WordPress
+mu-plugins/
+
+# Temas de WordPress de terceros y copias
+themes/*
+!themes/astrohall/
+
+# Archivos locales que no forman parte del proyecto
+/index.php
+plugins/astrohall-dictionary/assets/css/dictionary copy.css
+plugins/astrohall-dictionary/assets/js/dictionary copy.js

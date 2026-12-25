@@ -9735,6 +9735,173 @@ body.cart-is-open {
   height: 1px;
   overflow: hidden;
 }
+
+/* =========================================
+   ACCESOS FLOTANTES
+========================================= */
+
+.floating-widgets {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* WHATSAPP */
+
+.floating-widgets .whatsapp-widget {
+  position: static;
+}
+
+/* =========================================
+   ACCESOS FLOTANTES ASTROHALL
+========================================= */
+
+.floating-widgets {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* =========================================
+   DICCIONARIO ASTROLÓGICO
+========================================= */
+
+.dictionary-float {
+  position: relative;
+
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #30204d, #111a38);
+  color: #d6ad68;
+
+  border: 1px solid rgba(214, 173, 104, 0.55);
+
+  font-size: 2rem;
+  text-decoration: none;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  animation: whatsapp-pulse 2s infinite;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.dictionary-float:hover {
+  transform: scale(1.1);
+
+  box-shadow:
+    0 0 0 8px rgba(214, 173, 104, 0.12),
+    0 0 25px rgba(214, 173, 104, 0.45);
+
+  color: #ffffff;
+}
+
+/* =========================================
+   WHATSAPP DENTRO DEL CONTENEDOR
+========================================= */
+
+.floating-widgets .whatsapp-widget {
+  position: static;
+}
+
+.floating-widgets .whatsapp-float {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+/* El mensaje de WhatsApp no debe desplazar los botones */
+
+/* =========================================
+   WHATSAPP - POSICIONAMIENTO AISLADO
+========================================= */
+
+.floating-widgets .whatsapp-widget {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+.floating-widgets .whatsapp-widget__message {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+
+  transform: translate(12px, -50%);
+
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* MENSAJE VISIBLE */
+
+.floating-widgets .whatsapp-widget__message.is-visible {
+  transform: translate(0, -50%);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+  .floating-widgets {
+    right: 18px;
+    bottom: 20px;
+    gap: 9px;
+  }
+
+  .dictionary-float {
+    width: 54px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+  .floating-widgets {
+    right: 16px;
+    bottom: 20px;
+    gap: 13px;
+  }
+
+  .dictionary-float {
+    width: 50px;
+    height: 50px;
+    font-size: 21px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .dictionary-float {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* Móvil */
 @media (max-width: 500px) {
   .woocommerce-cart .wc-block-components-totals-coupon {
@@ -9811,6 +9978,45 @@ body.cart-is-open {
     box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
   }
 }
+
+/* =========================================
+   ANIMACIÓN DICCIONARIO ASTROLÓGICO
+========================================= */
+
+@keyframes dictionary-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(214, 173, 104, 0.35),
+      0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 12px rgba(214, 173, 104, 0),
+      0 4px 18px rgba(0, 0, 0, 0.3);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(214, 173, 104, 0),
+      0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.dictionary-float {
+  animation: dictionary-pulse 2s infinite;
+}
+
+.dictionary-float:hover {
+  transform: scale(1.1);
+
+  box-shadow:
+    0 0 0 8px rgba(214, 173, 104, 0.15),
+    0 0 25px rgba(214, 173, 104, 0.4);
+
+  color: #ffffff;
+}
+
 @media (max-width: 500px) {
   .whatsapp-float {
     width: 54px;
@@ -9993,4 +10199,18 @@ body.cart-is-open {
     padding-right: 30px !important;
   }
 }
+
+@media (max-width: 500px) {
+  .floating-widgets .whatsapp-widget__message {
+    width: 190px;
+    max-width: calc(100vw - 110px);
+    padding: 9px 12px;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: left;
+    box-sizing: border-box;
+  }
+}
+
 /*# sourceMappingURL=styles.css.map */

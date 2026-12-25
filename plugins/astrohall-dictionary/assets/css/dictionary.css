@@ -1,0 +1,1358 @@
+/* =========================================
+   ASTROHALL DICTIONARY
+========================================= */
+
+.ah-dictionary {
+  --ah-paper: #e8d8b5;
+  --ah-paper-light: #f3e8ce;
+  --ah-ink: #33251b;
+  --ah-ink-soft: #66503a;
+  --ah-gold: #b28a4b;
+  --ah-border: #b69a6a;
+
+  width: min(1100px, 100%);
+  margin: 60px auto;
+  color: var(--ah-ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ah-dictionary__header {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.ah-dictionary__eyebrow {
+  color: var(--ah-gold);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.ah-dictionary__title {
+  margin: 15px 0;
+  color: #d6ad68;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.ah-dictionary__description {
+  color: #c4a9e3;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.ah-dictionary__toolbar {
+  margin-bottom: 25px;
+  padding: 25px;
+  border: 1px solid #a98443;
+  background: #302044;
+  border-radius: 15px;
+}
+
+.ah-dictionary__search,
+.ah-dictionary__filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ah-dictionary__search {
+  margin-bottom: 20px;
+}
+
+.ah-dictionary__filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ah-dictionary__toolbar label {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.ah-dictionary__toolbar input,
+.ah-dictionary__toolbar select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ah-gold);
+  border-radius: 4px;
+  background: var(--ah-paper-light);
+  color: var(--ah-ink);
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   BOOK
+========================================= */
+
+.ah-dictionary__book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 18px;
+  min-height: 596px;
+
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: none;
+
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.ah-dictionary__book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  border: 1px solid #8e6937;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #21162f 0%,
+    #302044 48%,
+    #171126 50%,
+    #302044 52%,
+    #21162f 100%
+  );
+
+  box-shadow:
+    0 25px 55px rgba(0, 0, 0, 0.45),
+    inset 0 0 25px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* =========================================
+   RESULTS CONTAINER
+========================================= */
+
+.ah-dictionary__results {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 560px;
+  min-height: 560px;
+  min-width: 0;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+
+  position: relative;
+  z-index: 1;
+}
+
+.ah-dictionary__results[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   PAGES
+========================================= */
+
+.ah-dictionary__page {
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  height: 560px;
+
+  padding: 35px 30px;
+
+  background-color: var(--ah-paper);
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(255, 255, 255, 0.5),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      rgba(105, 65, 30, 0.16),
+      transparent 50%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(100, 70, 35, 0.025) 0px,
+      rgba(100, 70, 35, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  box-shadow: inset 0 0 25px rgba(100, 65, 30, 0.15);
+}
+
+.ah-dictionary__page--left {
+  border-right: 1px solid rgba(105, 75, 40, 0.35);
+  border-radius: 4px 0 0 4px;
+
+  box-shadow:
+    inset -12px 0 18px rgba(75, 45, 20, 0.1),
+    inset 0 0 25px rgba(100, 65, 30, 0.15);
+}
+
+.ah-dictionary__page--right {
+  border-radius: 0 4px 4px 0;
+
+  box-shadow:
+    inset 12px 0 18px rgba(75, 45, 20, 0.1),
+    inset 0 0 25px rgba(100, 65, 30, 0.15);
+}
+
+/* =========================================
+   BOOK SPINE
+========================================= */
+
+.ah-dictionary__book-spine {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 50%;
+  z-index: 2;
+
+  width: 22px;
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    90deg,
+    rgba(65, 42, 25, 0.25),
+    rgba(35, 22, 18, 0.85),
+    rgba(65, 42, 25, 0.25)
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CONCEPTS
+========================================= */
+
+.ah-dictionary__concept {
+  position: relative;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(139, 105, 55, 0.4);
+}
+
+.ah-dictionary__concept:last-child {
+  border-bottom: none;
+}
+
+.ah-dictionary__concept-title {
+  margin-top: 0;
+  color: #53351e;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 0.4px;
+}
+
+.ah-dictionary__concept-definition {
+  color: var(--ah-ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ah-dictionary__concept-category,
+.ah-dictionary__concept-level {
+  display: inline-block;
+  margin: 10px 12px 0 0;
+
+  color: var(--ah-ink-soft);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ah-dictionary button {
+  cursor: pointer;
+  margin-top: 15px;
+  padding: 10px 18px;
+
+  border: 1px solid #8e6937;
+  border-radius: 2px;
+
+  background: #30204d;
+  color: var(--ah-paper-light);
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+
+  transition: background 0.2s ease;
+}
+
+.ah-dictionary button:hover:not(:disabled) {
+  background: #50346f;
+}
+
+.ah-dictionary button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.ah-dictionary__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 25px;
+
+  color: var(--ah-paper-light);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+
+.ah-dictionary__pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  height: 42px;
+  min-width: 42px;
+
+  margin: 0;
+  padding: 0 14px;
+
+  line-height: 1;
+}
+
+.ah-dictionary__pagination span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  line-height: 1;
+}
+
+/* =========================================
+   INDIVIDUAL CONCEPT
+========================================= */
+
+.ah-dictionary__detail {
+  grid-column: 1 / -1;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 560px;
+  height: 560px;
+
+  padding: clamp(25px, 5vw, 65px);
+
+  border: 1px solid #a88b5d;
+  border-radius: 2px;
+
+  background-color: var(--ah-paper);
+
+  background-image:
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(255, 255, 255, 0.45),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(105, 65, 30, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(180, 145, 90, 0.12),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(100, 70, 35, 0.025) 0px,
+      rgba(100, 70, 35, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35),
+    inset 0 0 35px rgba(100, 65, 30, 0.16),
+    inset 0 0 5px rgba(100, 65, 30, 0.25);
+
+  position: relative;
+  z-index: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ah-dictionary__detail::-webkit-scrollbar {
+  display: none;
+}
+
+.ah-dictionary__detail[hidden] {
+  display: none !important;
+}
+
+/* Botón de regreso */
+
+.ah-dictionary__detail .ah-dictionary__back-button {
+  margin-bottom: 35px;
+}
+
+/* Título */
+
+.ah-dictionary__detail-title {
+  margin: 0 auto 20px !important;
+  padding: 0 0 22px !important;
+
+  color: #53351e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+
+  text-align: center;
+}
+
+.ah-dictionary__detail-title::after {
+  content: "";
+  display: block;
+
+  width: 100px;
+  height: 2px;
+
+  margin: 20px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8e6937,
+    #c4a36a,
+    #8e6937,
+    transparent
+  );
+}
+
+/* Categoría y nivel */
+
+.ah-dictionary__detail-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 35px;
+
+  color: #86683e;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ah-dictionary__detail-meta span {
+  padding: 7px 12px;
+
+  border: 1px solid rgba(142, 105, 55, 0.4);
+  border-radius: 2px;
+
+  background: rgba(178, 138, 75, 0.08);
+}
+
+/* Definición */
+
+.ah-dictionary__detail-definition {
+  margin-bottom: 35px;
+  padding: 22px 26px;
+
+  border-left: 3px solid #b28a4b;
+
+  background: rgba(178, 138, 75, 0.1);
+
+  color: #4a3523;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+/* Desarrollo del concepto */
+
+.ah-dictionary__detail-content {
+  color: #493626;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TWO-PAGE CONCEPT LAYOUT
+========================================= */
+
+.ah-dictionary__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+
+  padding: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.ah-dictionary__detail-page {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100%;
+
+  padding: 30px 28px;
+}
+
+.ah-dictionary__detail-page--left {
+  border-right: 1px solid rgba(105, 75, 40, 0.35);
+
+  box-shadow: inset -12px 0 18px rgba(75, 45, 20, 0.08);
+}
+
+.ah-dictionary__detail-page--right {
+  box-shadow: inset 12px 0 18px rgba(75, 45, 20, 0.08);
+}
+
+/* Separación del contenido respecto al lomo */
+
+.ah-dictionary__detail-page--left {
+  padding-right: 38px;
+}
+
+.ah-dictionary__detail-page--right {
+  padding-left: 38px;
+}
+
+/* Ajustes del contenido */
+
+.ah-dictionary__detail-page .ah-dictionary__back-button {
+  margin-top: 0;
+}
+
+.ah-dictionary__detail-page .ah-dictionary__detail-content {
+  line-height: 2;
+  text-align: justify;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 500px) {
+  .ah-dictionary__detail {
+    grid-template-columns: minmax(0, 1fr);
+
+    height: 560px;
+    min-height: 560px;
+    max-height: 560px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  .ah-dictionary__detail-page {
+    padding: 25px 18px;
+  }
+
+  .ah-dictionary__detail-page--left {
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+    padding-right: 18px;
+  }
+
+  .ah-dictionary__detail-page--right {
+    padding-left: 18px;
+  }
+}
+
+/* Aparición del contenido */
+
+.ah-dictionary__detail-title,
+.ah-dictionary__detail-meta,
+.ah-dictionary__detail-definition,
+.ah-dictionary__detail-content,
+.ah-dictionary__detail .ah-dictionary__back-button {
+  animation: ahLibraryFadeIn 0.6s ease both;
+}
+
+/* =========================================
+   PHYSICAL PAGE TURN
+========================================= */
+
+.ah-dictionary__turn-sheet {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  z-index: 20;
+
+  width: calc(50% - 18px);
+
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
+  pointer-events: none;
+}
+
+.ah-dictionary__turn-sheet--next {
+  left: 50%;
+  transform-origin: left center;
+  animation: ah-real-page-next 0.7s ease-in-out forwards;
+}
+
+.ah-dictionary__turn-sheet--previous {
+  left: 18px;
+  transform-origin: right center;
+  animation: ah-real-page-previous 0.7s ease-in-out forwards;
+}
+
+.ah-dictionary__turn-face {
+  position: absolute;
+  inset: 0;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ah-dictionary__turn-face--front {
+  z-index: 2;
+
+  border: 1px solid var(--ah-border);
+
+  background: linear-gradient(135deg, #f3e8ce 0%, #e8d8b5 55%, #d9c49b 100%);
+
+  box-shadow: inset 0 0 25px rgba(90, 60, 30, 0.15);
+
+  transform: rotateY(0deg);
+}
+
+.ah-dictionary__turn-face--back {
+  border: 1px solid var(--ah-border);
+
+  background: linear-gradient(135deg, #f3e8ce 0%, #e8d8b5 55%, #d9c49b 100%);
+
+  box-shadow: inset 0 0 25px rgba(90, 60, 30, 0.15);
+
+  transform: rotateY(180deg);
+}
+
+.ah-dictionary__turn-content {
+  position: absolute;
+  inset: 0;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  margin: 0;
+  overflow: hidden;
+
+  transform: none !important;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ah-dictionary__turn-sheet--next,
+.ah-dictionary__turn-sheet--previous {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   NEW PAGE UNDER THE TURNING SHEET
+========================================= */
+
+.ah-dictionary__under-page {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  z-index: 5;
+
+  box-sizing: border-box;
+  width: calc(50% - 18px);
+  min-height: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ah-dictionary__under-page.ah-dictionary__page--right {
+  left: 50%;
+}
+
+.ah-dictionary__under-page.ah-dictionary__page--left {
+  left: 18px;
+}
+
+/* =========================================
+   BOOK COVER
+========================================= */
+
+.ah-dictionary__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  padding: 18px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #21182e 0%,
+    #15101f 48%,
+    #090812 100%
+  );
+
+  border: 2px solid #80613d;
+  border-radius: 12px 20px 20px 12px;
+
+  box-shadow:
+    inset 12px 0 20px rgba(0, 0, 0, 0.75),
+    inset -5px 0 12px rgba(0, 0, 0, 0.65),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+
+  transform-origin: left center;
+  backface-visibility: hidden;
+
+  transition:
+    transform 1.8s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.2s ease;
+
+  pointer-events: none;
+}
+
+.ah-dictionary__cover-frame {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: clamp(12px, 2vw, 24px);
+  overflow: hidden;
+
+  border: 2px solid rgba(196, 169, 227, 0.55);
+  outline: 1px solid rgba(214, 173, 104, 0.35);
+  outline-offset: -8px;
+
+  border-radius: 5px;
+  color: #d6ad68;
+}
+
+.ah-dictionary__cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  text-align: center;
+}
+
+.ah-dictionary__cover-symbol {
+  font-size: clamp(70px, 10vw, 130px);
+  line-height: 1;
+  color: #d6ad68;
+
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(214, 173, 104, 0.2);
+}
+
+.ah-dictionary__cover-brand {
+  max-width: 100%;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3.2vw, 39px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+
+  color: #e8dfd2;
+
+  overflow-wrap: anywhere;
+  text-align: center;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.ah-dictionary__cover-divider {
+  width: 90px;
+  max-width: 80%;
+  height: 1px;
+
+  margin: 3px 0;
+
+  background: linear-gradient(90deg, transparent, #c4a9e3, transparent);
+}
+
+.ah-dictionary__cover-title {
+  max-width: 90%;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(17px, 2.1vw, 25px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+
+  color: #c4a9e3;
+
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.ah-dictionary__cover-ornament {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  color: #d6ad68;
+  opacity: 0.8;
+}
+
+.ah-dictionary__cover-flower {
+  display: block;
+
+  width: clamp(100px, 12vw, 160px);
+  max-width: 100%;
+  height: auto;
+
+  flex-shrink: 1;
+
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+
+  transform-origin: center;
+
+  filter: drop-shadow(0 0 6px rgba(196, 169, 227, 0.3));
+
+  animation: ah-flower-rotate 30s linear infinite;
+}
+
+@keyframes ah-flower-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Apertura de la portada */
+
+.ah-dictionary__cover.is-opening {
+  transform: rotateY(-180deg);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    transform 1.8s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.15s ease 1.65s,
+    visibility 0s linear 1.8s;
+}
+
+/* =========================================
+   SYNCHRONIZED BOOK APPEARANCE
+========================================= */
+
+.ah-dictionary__book::before {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ah-dictionary__book > :not(.ah-dictionary__cover) {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ah-dictionary.is-open .ah-dictionary__book::before,
+.ah-dictionary.is-open .ah-dictionary__book > :not(.ah-dictionary__cover) {
+  opacity: 1;
+}
+
+/* Aparición de los controles */
+
+.ah-dictionary.is-open .ah-dictionary__pagination {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear;
+}
+
+/* =========================================
+   DETAIL ANIMATIONS
+========================================= */
+
+.ah-dictionary__detail.is-visible {
+  animation: ahLibraryFadeIn 0.6s ease both;
+}
+
+.ah-dictionary__detail h2,
+.ah-dictionary__detail-definition,
+.ah-dictionary__detail .ah-dictionary__back-button {
+  opacity: 1;
+  animation: ahLibraryFadeIn 0.6s ease both;
+}
+
+@keyframes ahDetailFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ahDetailContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ahLibraryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ah-dictionary__results.is-returning,
+.ah-dictionary__pagination.is-returning {
+  animation: ahLibraryFadeIn 0.6s ease both;
+}
+
+/* =========================================
+   HIDE CONTENT DURING PAGE TURN
+========================================= */
+
+.ah-dictionary__turn-sheet--next .ah-dictionary__turn-content,
+.ah-dictionary__turn-sheet--previous .ah-dictionary__turn-content {
+  animation: ah-hide-page-content 0.7s steps(1, end) forwards;
+}
+
+@keyframes ah-hide-page-content {
+  0% {
+    opacity: 1;
+  }
+
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   DETAIL SCROLL INDICATOR
+========================================= */
+
+.ah-dictionary__scroll-indicator {
+  position: sticky;
+  bottom: 15px;
+  margin: 25px 0 0 auto;
+  align-self: flex-end;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  padding: 0 !important;
+
+  border: 1px solid #b28a4b !important;
+  border-radius: 50% !important;
+
+  background: #30204d !important;
+  color: #b28a4b !important;
+
+  font-size: 23px !important;
+  line-height: 1;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+
+  animation: ahScrollArrow 1.5s ease-in-out infinite;
+}
+
+.ah-dictionary__scroll-indicator:hover {
+  background: #50346f !important;
+}
+
+.ah-dictionary__scroll-indicator[hidden] {
+  display: none !important;
+}
+
+.ah-dictionary__pagination[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   BOOK SPREAD NAVIGATION ARROWS
+========================================= */
+
+.ah-dictionary button.ah-dictionary__spread-arrow {
+  position: absolute;
+  top: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 1px solid rgba(214, 173, 104, 0.65) !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(145deg, #50346f, #30204d 65%, #21162f) !important;
+
+  color: #e8c77e !important;
+  font-size: 21px !important;
+  line-height: 1;
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    0 0 5px rgba(214, 173, 104, 0.12);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease,
+    background 0.55s ease,
+    border-color 0.55s ease,
+    color 0.55s ease;
+}
+
+/* Flecha izquierda */
+
+.ah-dictionary__spread-arrow--previous {
+  left: 22px;
+}
+
+/* Flecha derecha */
+
+.ah-dictionary__spread-arrow--next {
+  right: 22px;
+}
+
+/* Hover suave */
+
+.ah-dictionary button.ah-dictionary__spread-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: linear-gradient(145deg, #68468c, #50346f 65%, #30204d) !important;
+
+  border-color: #e8c77e !important;
+
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.3),
+    0 0 8px rgba(214, 173, 104, 0.35),
+    0 0 16px rgba(214, 173, 104, 0.12);
+}
+
+/* Estado al hacer clic */
+
+.ah-dictionary button.ah-dictionary__spread-arrow:active {
+  transform: scale(0.96);
+
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Foco accesible */
+
+.ah-dictionary__spread-arrow:focus-visible {
+  outline: 2px solid #e8c77e;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   SCROLL ARROW ANIMATION
+========================================= */
+
+@keyframes ahScrollArrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* =========================================
+   PAGE TURN ANIMATIONS
+========================================= */
+
+@keyframes ah-real-page-next {
+  0% {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+
+  45% {
+    filter: brightness(0.82);
+  }
+
+  100% {
+    transform: rotateY(-180deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes ah-real-page-previous {
+  0% {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+
+  45% {
+    filter: brightness(0.82);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+    filter: brightness(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+  .ah-dictionary {
+    margin: 35px auto;
+  }
+
+  .ah-dictionary__toolbar {
+    padding: 18px;
+  }
+
+  .ah-dictionary__filters {
+    grid-template-columns: 1fr;
+  }
+
+  /* Libro: una sola columna */
+  .ah-dictionary__book {
+    padding: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  /* Resultados: una sola página */
+  .ah-dictionary__results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Página a ancho completo */
+  .ah-dictionary__page {
+    width: 100%;
+    min-height: 380px;
+    height: 560px;
+    padding: 22px 18px;
+  }
+
+  .ah-dictionary__page--left {
+    border-right: none;
+    border-radius: 4px;
+    box-shadow: inset 0 0 25px rgba(100, 65, 30, 0.15);
+  }
+
+  .ah-dictionary__page--right {
+    display: none;
+  }
+
+  /* Ocultar el lomo */
+  .ah-dictionary__book-spine {
+    display: none;
+  }
+
+  /* Paginación */
+  .ah-dictionary__pagination {
+    flex-wrap: wrap;
+  }
+
+  /* Animación de página */
+  .ah-dictionary__turn-sheet {
+    width: calc(100% - 24px);
+  }
+
+  .ah-dictionary__turn-sheet--next {
+    left: 12px;
+  }
+
+  .ah-dictionary__turn-sheet--previous {
+    left: 12px;
+  }
+
+  .ah-dictionary__under-page {
+    width: calc(100% - 24px);
+  }
+
+  .ah-dictionary__under-page.ah-dictionary__page--left {
+    left: 12px;
+  }
+
+  .ah-dictionary__under-page.ah-dictionary__page--right {
+    display: none;
+  }
+
+  /* Flechas */
+  .ah-dictionary button.ah-dictionary__spread-arrow {
+    top: 12px;
+    width: 32px;
+    height: 32px;
+    font-size: 19px !important;
+  }
+
+  .ah-dictionary__spread-arrow--previous {
+    left: 12px;
+  }
+
+  .ah-dictionary__spread-arrow--next {
+    right: 12px;
+  }
+
+  /* Desactivar animaciones al abrir conceptos en móvil */
+  .ah-dictionary__detail.is-visible,
+  .ah-dictionary__detail-title,
+  .ah-dictionary__detail-meta,
+  .ah-dictionary__detail-definition,
+  .ah-dictionary__detail-content,
+  .ah-dictionary__detail .ah-dictionary__back-button {
+    animation: none !important;
+  }
+
+  .ah-dictionary__book::before {
+    background: #302044;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-dictionary__cover,
+  .ah-dictionary button {
+    transition: none;
+  }
+
+  .ah-dictionary__cover-flower {
+    animation: none;
+  }
+
+  .ah-dictionary__turn-sheet--next,
+  .ah-dictionary__turn-sheet--previous {
+    animation-duration: 0.01ms;
+  }
+
+  .ah-dictionary__scroll-indicator {
+    animation: none;
+  }
+
+  .ah-dictionary__spread-arrow {
+    transition: none;
+  }
+}
